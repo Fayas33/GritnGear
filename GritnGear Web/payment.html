@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GritNGear Demo Payment & Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-logo" onclick="goHome()">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">GritNGear</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#pricing" class="nav-link">Plans</a>
+      <a href="index.html#scanner" class="nav-link">Home Scanner</a>
+      <a href="scanner.html" class="nav-link">Live Scanner</a>
+      <a href="index.html" class="nav-link">Back Home</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="goHome()">Home</button>
+      <button class="btn-primary" onclick="scrollToPreview()">Scan Demo</button>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding-top: 140px; min-height: 80vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Demo Payment</div>
+      <h1 class="hero-title">
+        Try Checkout & Scanner<br /><em>without real payment</em>
+      </h1>
+      <p class="hero-subtitle">
+        This demo page shows a payment preview flow alongside a lightweight food scanner that returns instant demo nutrition results.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero" onclick="scrollToSection('#qrCodeSection')">Scan QR to Pay</button>
+        <button class="btn-hero-outline" onclick="scrollToSection('#paymentPlans')">View Demo Plans</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="qrCodeSection">
+    <div class="section-label">Demo QR Code Payment</div>
+    <div class="section-header">
+      <h2>Scan to Pay</h2>
+      <p>Scan this QR code with your UPI app to complete a demo payment transaction.</p>
+    </div>
+
+    <div class="qr-container" style="display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 40px;">
+      <div class="qr-display" id="qrDisplay" style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.3);">
+        <canvas id="qrCanvas" width="300" height="300" style="border-radius: 12px;"></canvas>
+      </div>
+      <div class="qr-info" style="text-align: center; max-width: 500px;">
+        <p style="color: var(--text2); font-size: 1rem; margin-bottom: 16px;">UPI ID: <strong>demo@upi</strong></p>
+        <p style="color: var(--text3); font-size: 0.9rem;">Amount: <strong>₹499</strong> for Pro Plan</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+        <button class="btn-outline" type="button" onclick="regenerateQR()">Regenerate QR</button>
+        <button class="btn-primary" type="button" onclick="scrollToSection('#upiScanner')">Manual UPI Entry</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="upiScanner">
+    <div class="section-label">UPI Payment Scanner</div>
+    <div class="section-header">
+      <h2>Scan UPI QR or enter UPI ID</h2>
+      <p>Upload a UPI QR image or enter your UPI handle to simulate a UPI payment.</p>
+    </div>
+
+    <div class="scanner-container">
+      <div class="scanner-input-area">
+        <div class="scanner-upload-zone" id="upiUploadZone" onclick="triggerUPIUpload()">
+          <div class="upload-icon">🔍</div>
+          <div class="upload-text">Click to upload a UPI QR image</div>
+          <div class="upload-sub">Demo scanner will try to read the UPI handle from the image.</div>
+          <input type="file" id="upiImageInput" accept="image/*" hidden />
+          <button class="btn-scan" type="button" onclick="triggerUPIUpload()">Scan UPI QR</button>
+        </div>
+        <div class="scanner-divider"><span>or</span></div>
+        <div class="scanner-text-input">
+          <input type="text" id="upiIdInput" placeholder="Enter UPI ID (e.g. demo@upi)" class="food-input" />
+          <button class="btn-analyze" type="button" onclick="validateUPI()">
+            <span>Validate</span> <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+      <div class="scanner-results" id="upiResultPanel" style="display:none">
+        <div class="result-header">
+          <div class="result-food-name" id="upiResultTitle">UPI Payment Ready</div>
+          <div class="result-serving" id="upiResultSub">Ready to send with demo UPI</div>
+        </div>
+        <div class="macro-cards" id="upiMacroCards">
+          <div class="macro-card cal-card">
+            <div class="macro-icon">🏦</div>
+            <div class="macro-value" id="upiIdDisplay">—</div>
+            <div class="macro-label">UPI ID</div>
+          </div>
+          <div class="macro-card pro-card">
+            <div class="macro-icon">💳</div>
+            <div class="macro-value" id="upiBankDisplay">Demo Bank</div>
+            <div class="macro-label">Bank</div>
+          </div>
+          <div class="macro-card carb-card">
+            <div class="macro-icon">💰</div>
+            <div class="macro-value" id="upiAmountDisplay">₹499</div>
+            <div class="macro-label">Amount</div>
+          </div>
+          <div class="macro-card fat-card">
+            <div class="macro-icon">✅</div>
+            <div class="macro-value" id="upiStatusDisplay">Ready</div>
+            <div class="macro-label">Status</div>
+          </div>
+        </div>
+        <div class="nutrients-detail" id="upiScanDetail"></div>
+        <div class="result-actions">
+          <button class="btn-outline-sm" type="button" onclick="resetUPIForm()">Clear</button>
+          <button class="btn-primary-sm" type="button" onclick="simulateUPIPayment()">Simulate UPI Payment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="paymentPlans">
+    <div class="section-label">Checkout Demo</div>
+    <div class="section-header">
+      <h2>Demo Payment Options</h2>
+      <p>Choose a plan and use the demo checkout experience to preview the flow.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Pro Demo</div>
+        <div class="plan-price">₹499<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ Unlimited demo scans</li>
+          <li>✓ Custom meal plan preview</li>
+          <li>✓ Priority support badge</li>
+          <li>✓ No real charges</li>
+        </ul>
+        <button class="btn-plan-pro" type="button" onclick="simulatePayment('pro')">Simulate Checkout</button>
+      </div>
+      <div class="pricing-card pricing-card-pro">
+        <div class="plan-badge">Best for demo</div>
+        <div class="plan-name">Elite Demo</div>
+        <div class="plan-price">₹1,299<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ Everything in Pro Demo</li>
+          <li>✓ Personalized coach preview</li>
+          <li>✓ Recipe tutorial showcase</li>
+          <li>✓ No payment required</li>
+        </ul>
+        <button class="btn-plan-elite" type="button" onclick="simulatePayment('elite')">Simulate Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" style="padding-bottom: 60px;">
+    <div class="footer-logo">⬡ GritNGear</div>
+    <p class="footer-tagline">Demo page for payments and scanner preview.</p>
+  </footer>
+
+  <div class="toast" id="paymentToast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>

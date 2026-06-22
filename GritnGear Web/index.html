@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GritNGear — Your AI Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">GritNGear</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#scanner" class="nav-link">Scanner</a>
+    <a href="#bmi" class="nav-link">BMI</a>
+    <a href="#diet" class="nav-link">Diet Plan</a>
+    <a href="#workout" class="nav-link">Workout</a>
+    <a href="#tracker" class="nav-link">Tracker</a>
+    <a href="payment.html" class="nav-link">Payment</a>
+    <a href="scanner.html" class="nav-link">Live Scanner</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-outline" id="loginBtn">Log In</button>
+<button class="btn-primary" id="signupBtn">Get Pro</button>
+
+<button class="btn-outline"
+        id="logoutBtn"
+        onclick="logoutUser()"
+        style="display: none;">
+    Logout
+</button>
+
+<button class="nav-menu-toggle" id="menuToggle">☰</button>
+    <button class="nav-menu-toggle" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered Health Platform</div>
+    <h1 class="hero-title">
+      Scan. Analyze.<br /><em>Transform.</em>
+    </h1>
+    <p class="hero-subtitle">
+      Point your camera at any food to instantly decode its nutrition. Get a
+      personalized diet & workout plan built around your body. Track every rep,
+      every meal, every milestone.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero" onclick="scrollToSection('#scanner')">Start Scanning Free</button>
+      <button class="btn-hero-outline" onclick="scrollToSection('#pricing')">View Pro Plans</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">500K+</span><span class="stat-l">Foods Scanned</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-n">98%</span><span class="stat-l">Accuracy Rate</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-n">12K+</span><span class="stat-l">Active Users</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-phone">
+      <div class="phone-screen">
+        <div class="phone-scanner-ui">
+          <div class="scan-frame">
+            <div class="scan-corner tl"></div>
+            <div class="scan-corner tr"></div>
+            <div class="scan-corner bl"></div>
+            <div class="scan-corner br"></div>
+            <div class="scan-line"></div>
+            <div class="scan-emoji">🥑</div>
+          </div>
+          <div class="scan-result-card">
+            <div class="scan-name">Avocado</div>
+            <div class="scan-macros">
+              <span class="macro cal">234 kcal</span>
+              <span class="macro pro">3g protein</span>
+              <span class="macro fat">21g fat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOD SCANNER ============ -->
+<section class="section" id="scanner">
+  <div class="section-label">01 — Food Scanner</div>
+  <div class="section-header">
+    <h2>Instant Nutrition Analysis</h2>
+    <p>Upload a photo or type any food name to get detailed nutritional breakdown powered by AI.</p>
+  </div>
+  <div class="scanner-container">
+    <div class="scanner-input-area" id="scannerDrop">
+      <div class="scanner-upload-zone" id="uploadZone">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text">Drop a food photo here or click to upload</div>
+        <div class="upload-sub">Supports JPG, PNG, WEBP • AI-powered recognition</div>
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <button class="btn-scan" onclick="document.getElementById('imageInput').click()">Choose Photo</button>
+      </div>
+      <div class="scanner-divider"><span>or</span></div>
+      <div class="scanner-text-input">
+        <input type="text" id="foodTextInput" placeholder="Type food name (e.g. 'grilled chicken breast 200g')..." class="food-input" />
+        <button class="btn-analyze" id="analyzeBtn" onclick="analyzeFood()">
+          <span>Analyze</span> <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+    <div class="scanner-results" id="scannerResults" style="display:none">
+      <div class="result-header">
+        <div class="result-food-name" id="resultFoodName">Grilled Chicken Breast</div>
+        <div class="result-serving" id="resultServing">Per 200g serving</div>
+      </div>
+      <div class="macro-cards" id="macroCards">
+        <div class="macro-card cal-card">
+          <div class="macro-icon">🔥</div>
+          <div class="macro-value" id="calVal">—</div>
+          <div class="macro-label">Calories</div>
+        </div>
+        <div class="macro-card pro-card">
+          <div class="macro-icon">💪</div>
+          <div class="macro-value" id="proVal">—</div>
+          <div class="macro-label">Protein</div>
+        </div>
+        <div class="macro-card carb-card">
+          <div class="macro-icon">🌾</div>
+          <div class="macro-value" id="carbVal">—</div>
+          <div class="macro-label">Carbs</div>
+        </div>
+        <div class="macro-card fat-card">
+          <div class="macro-icon">🫙</div>
+          <div class="macro-value" id="fatVal">—</div>
+          <div class="macro-label">Fat</div>
+        </div>
+      </div>
+      <div class="nutrients-detail" id="nutrientsDetail"></div>
+      <div class="result-actions">
+        <button class="btn-outline-sm" onclick="logFoodToTracker()">+ Log to Tracker</button>
+        <button class="btn-primary-sm" onclick="scanAnother()">Scan Another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BMI CALCULATOR ============ -->
+<section class="section section-dark" id="bmi">
+  <div class="section-label">02 — BMI Calculator</div>
+  <div class="section-header">
+    <h2>Know Your Numbers</h2>
+    <p>Your BMI unlocks personalized diet and workout plans tailored to your body.</p>
+  </div>
+  <div class="bmi-container">
+    <div class="bmi-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Height</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="heightInput" placeholder="170" min="100" max="250" />
+            <span class="unit">cm</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Weight</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="weightInput" placeholder="70" min="30" max="300" />
+            <span class="unit">kg</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="ageInput" placeholder="25" min="10" max="100" />
+        </div>
+        <div class="form-group">
+          <label>Biological Sex</label>
+          <select id="sexInput" class="form-select">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Activity Level</label>
+        <select id="activityInput" class="form-select">
+          <option value="1.2">Sedentary (desk job, little exercise)</option>
+          <option value="1.375">Lightly Active (1–3 days/week)</option>
+          <option value="1.55" selected>Moderately Active (3–5 days/week)</option>
+          <option value="1.725">Very Active (6–7 days/week)</option>
+          <option value="1.9">Super Active (athlete / physical job)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Goal</label>
+        <div class="goal-pills" id="goalPills">
+          <button class="goal-pill active" data-goal="lose">Lose Weight</button>
+          <button class="goal-pill" data-goal="maintain">Maintain</button>
+          <button class="goal-pill" data-goal="gain">Gain Muscle</button>
+        </div>
+      </div>
+      <button class="btn-calculate" onclick="calculateBMI()">Calculate & Generate Plans</button>
+    </div>
+    <div class="bmi-results" id="bmiResults" style="display:none">
+      <div class="bmi-gauge-wrap">
+        <canvas id="bmiGauge" width="240" height="140"></canvas>
+        <div class="bmi-score-overlay">
+          <div class="bmi-score" id="bmiScore">—</div>
+          <div class="bmi-category" id="bmiCategory">—</div>
+        </div>
+      </div>
+      <div class="bmi-metrics">
+        <div class="metric-row"><span>BMR</span><span id="bmrVal">—</span></div>
+        <div class="metric-row"><span>TDEE</span><span id="tdeeVal">—</span></div>
+        <div class="metric-row"><span>Target Calories</span><span id="targetCalVal">—</span></div>
+        <div class="metric-row"><span>Ideal Weight Range</span><span id="idealWeightVal">—</span></div>
+      </div>
+      <div class="plan-ctas">
+        <button class="btn-plan" onclick="scrollToSection('#diet')">View Diet Plan ↓</button>
+        <button class="btn-plan" onclick="scrollToSection('#workout')">View Workout Plan ↓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIET PLAN ============ -->
+<section class="section" id="diet">
+  <div class="section-label">03 — Personalized Diet Plan</div>
+  <div class="section-header">
+    <h2>Your Nutrition Blueprint</h2>
+    <p>A 7-day meal plan crafted for your body, goal, and taste preferences.</p>
+  </div>
+  <div class="diet-container" id="dietContainer">
+    <div class="plan-placeholder" id="dietPlaceholder">
+      <div class="placeholder-icon">🥗</div>
+      <p>Complete the BMI Calculator above to unlock your personalized diet plan.</p>
+      <button class="btn-outline" onclick="scrollToSection('#bmi')">Go to BMI Calculator</button>
+    </div>
+    <div id="dietPlanContent" style="display:none">
+      <div class="diet-macros-bar" id="dietMacrosBar"></div>
+      <div class="diet-days" id="dietDays"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKOUT ============ -->
+<section class="section section-dark" id="workout">
+  <div class="section-label">04 — Workout Routine</div>
+  <div class="section-header">
+    <h2>Train Smarter</h2>
+    <p>A structured weekly training plan matched to your fitness level and goals.</p>
+  </div>
+  <div class="workout-container" id="workoutContainer">
+    <div class="plan-placeholder" id="workoutPlaceholder">
+      <div class="placeholder-icon">🏋️</div>
+      <p>Complete the BMI Calculator above to unlock your personalized workout routine.</p>
+      <button class="btn-outline" onclick="scrollToSection('#bmi')">Go to BMI Calculator</button>
+    </div>
+    <div id="workoutPlanContent" style="display:none">
+      <div class="workout-week" id="workoutWeek"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECIPE TUTORIALS ============ -->
+<section class="section" id="recipes">
+  <div class="section-label">05 — Recipe Tutorials</div>
+  <div class="section-header">
+    <h2>Cook Your Plan</h2>
+    <p>Step-by-step video & written guides for every meal in your diet plan.</p>
+  </div>
+  <div class="recipes-grid" id="recipesGrid">
+    <!-- Populated dynamically -->
+  </div>
+</section>
+
+<!-- ============ FITNESS TRACKER ============ -->
+<section class="section section-dark" id="tracker">
+  <div class="section-label">06 — Fitness Tracker</div>
+  <div class="section-header">
+    <h2>Track Your Progress</h2>
+    <p>Log workouts, meals, water intake, weight, and body measurements daily.</p>
+  </div>
+  <div class="tracker-container">
+    <div class="tracker-tabs">
+      <button class="tracker-tab active" data-tab="today">Today</button>
+      <button class="tracker-tab" data-tab="workouts">Workouts</button>
+      <button class="tracker-tab" data-tab="meals">Meals</button>
+      <button class="tracker-tab" data-tab="progress">Progress</button>
+    </div>
+
+    <!-- TODAY TAB -->
+    <div class="tracker-panel active" id="tab-today">
+      <div class="today-date" id="todayDate"></div>
+      <div class="daily-rings">
+        <div class="ring-wrap">
+          <canvas id="calRing" width="110" height="110"></canvas>
+          <div class="ring-label"><span id="calLogged">0</span><small>/ <span id="calTarget2">2000</span> kcal</small></div>
+        </div>
+        <div class="ring-wrap">
+          <canvas id="proRing" width="110" height="110"></canvas>
+          <div class="ring-label"><span id="proLogged">0</span><small>/ <span id="proTarget">150</span>g protein</small></div>
+        </div>
+        <div class="ring-wrap">
+          <canvas id="waterRing" width="110" height="110"></canvas>
+          <div class="ring-label"><span id="waterLogged">0</span><small>/ 8 glasses</small></div>
+        </div>
+      </div>
+      <div class="quick-log">
+        <h3>Quick Log</h3>
+        <div class="quick-log-grid">
+          <button class="quick-btn" onclick="quickLog('water')">💧 +1 Glass Water</button>
+          <button class="quick-btn" onclick="openLogMeal()">🍽 Log Meal</button>
+          <button class="quick-btn" onclick="openLogWorkout()">🏃 Log Workout</button>
+          <button class="quick-btn" onclick="openLogWeight()">⚖️ Log Weight</button>
+        </div>
+      </div>
+      <div class="today-log" id="todayLog">
+        <h3>Today's Activity</h3>
+        <div id="todayLogItems"><p class="log-empty">No logs yet today. Start tracking!</p></div>
+      </div>
+    </div>
+
+    <!-- WORKOUTS TAB -->
+    <div class="tracker-panel" id="tab-workouts">
+      <div class="workout-logger">
+        <h3>Log a Workout</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Exercise</label>
+            <input type="text" id="exerciseInput" placeholder="Push-ups, Running, Squats..." class="tracker-input" />
+          </div>
+          <div class="form-group">
+            <label>Sets × Reps / Duration</label>
+            <input type="text" id="setsInput" placeholder="3×12 or 30 mins" class="tracker-input" />
+          </div>
+        </div>
+        <button class="btn-log" onclick="logWorkout()">Log Exercise</button>
+        <div class="workout-log-list" id="workoutLogList"></div>
+      </div>
+    </div>
+
+    <!-- MEALS TAB -->
+    <div class="tracker-panel" id="tab-meals">
+      <div class="meal-logger">
+        <h3>Log a Meal</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Food Item</label>
+            <input type="text" id="mealFoodInput" placeholder="Food name..." class="tracker-input" />
+          </div>
+          <div class="form-group">
+            <label>Calories</label>
+            <input type="number" id="mealCalInput" placeholder="kcal" class="tracker-input" />
+          </div>
+          <div class="form-group">
+            <label>Protein (g)</label>
+            <input type="number" id="mealProInput" placeholder="g" class="tracker-input" />
+          </div>
+        </div>
+        <button class="btn-log" onclick="logMeal()">Log Meal</button>
+        <div class="meal-log-list" id="mealLogList"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS TAB -->
+    <div class="tracker-panel" id="tab-progress">
+      <div class="progress-section">
+        <h3>Weight History</h3>
+        <div class="weight-log-form">
+          <input type="number" id="weightLogInput" placeholder="kg" class="tracker-input-sm" />
+          <button class="btn-log-sm" onclick="logWeight()">+ Log Weight</button>
+        </div>
+        <canvas id="weightChart" width="600" height="200" style="width:100%;max-width:600px"></canvas>
+        <div class="streak-badges" id="streakBadges">
+          <div class="badge">🔥 <span id="streakDays">0</span> day streak</div>
+          <div class="badge">📅 <span id="totalLogs">0</span> total logs</div>
+          <div class="badge">🏆 <span id="bestStreak">0</span> best streak</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO PLANS / PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="section-label">07 — Upgrade</div>
+  <div class="section-header">
+    <h2>Go Pro. Go Further.</h2>
+    <p>Unlock advanced AI analysis, unlimited scans, and priority support.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Default </div>
+      <div class="plan-price">FREE<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>✓ 10 food scans/day</li>
+        <li>✓ Basic BMI calculator</li>
+        <li>✓ 7-day diet plan</li>
+        <li>✓ Fitness tracker</li>
+        <li class="dim">✗ Unlimited scans</li>
+        <li class="dim">✗ AI recipe suggestions</li>
+        <li class="dim">✗ Advanced analytics</li>
+      </ul>
+      <button class="btn-plan-free">Current Plan</button>
+    </div>
+    <div class="pricing-card pricing-card-pro">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">₹499<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>✓ Unlimited food scans</li>
+        <li>✓ Advanced BMI + body fat</li>
+        <li>✓ 30-day rotating diet plan</li>
+        <li>✓ Custom workout builder</li>
+        <li>✓ AI recipe video tutorials</li>
+        <li>✓ Progress analytics</li>
+        <li>✓ Priority support</li>
+      </ul>
+      <a class="btn-plan-pro" href="payment.html">Upgrade to Pro</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Elite</div>
+      <div class="plan-price">₹1,299<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>✓ Everything in Pro</li>
+        <li>✓ 1:1 dietitian consult</li>
+        <li>✓ DNA-based meal plans</li>
+        <li>✓ Blood test integration</li>
+        <li>✓ Wearable sync</li>
+        <li>✓ Family plan (5 users)</li>
+        <li>✓ 24/7 health coach chat</li>
+      </ul>
+      <a class="btn-plan-elite" href="payment.html">Upgrade to Elite</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-logo">⬡ GritNGear</div>
+  <p class="footer-tagline">Your body, your data, your transformation.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact</a>
+    <a href="#">Blog</a>
+  </div>
+  <p class="footer-copy">© 2026 GritNGear. Built with ❤️ in India.</p>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">×</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="loginTab" onclick="switchAuthTab('login')">Log In</button>
+      <button class="modal-tab" id="registerTab" onclick="switchAuthTab('register')">Sign Up</button>
+    </div>
+    <div id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" class="modal-input" placeholder="you@email.com" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" class="modal-input" placeholder="••••••••" /></div>
+      <button class="btn-modal-submit" onclick="loginUser()">Log In</button>
+      <p class="modal-sub">Don't have an account? <a href="#" onclick="switchAuthTab('register')">Sign up free</a></p>
+    </div>
+    <div id="registerForm" style="display:none">
+      <div class="form-group"><label>Full Name</label><input type="text" id="regName" class="modal-input" placeholder="Your Name" /></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" class="modal-input" placeholder="you@email.com" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" class="modal-input" placeholder="Min. 8 characters" /></div>
+      <button class="btn-modal-submit" onclick="registerUser()">Create Account</button>
+      <p class="modal-sub">Already have an account? <a href="#" onclick="switchAuthTab('login')">Log in</a></p>
+    </div>
+    <div id="authMessage" class="auth-message"></div>
+  </div>
+</div>
+
+<!-- Recipe Modal -->
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('recipeModal')">×</button>
+    <div id="recipeModalContent"></div>
+  </div>
+</div>
+
+<!-- Log Meal Quick Modal -->
+<div class="modal-overlay" id="quickLogModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('quickLogModal')">×</button>
+    <h3 id="quickLogTitle">Log Item</h3>
+    <div id="quickLogBody"></div>
+  </div>
+</div>
+
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  function scrollToSection(target) {
+    document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

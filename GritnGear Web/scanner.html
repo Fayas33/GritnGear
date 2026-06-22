@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GritNGear Live Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-logo" onclick="goHome()">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">GritNGear</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="payment.html" class="nav-link">Payment Demo</a>
+      <a href="#scannerPanel" class="nav-link">Scanner</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="goHome()">Back</button>
+      <button class="btn-primary" onclick="toggleCamera()">Toggle Camera</button>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding-top: 140px; min-height: 70vh;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Live Food Scanner</div>
+      <h1 class="hero-title">
+        Scan Your Food<br /><em>in demo mode</em>
+      </h1>
+      <p class="hero-subtitle">
+        Use your camera, upload an image, or type any food item to preview nutrition data instantly.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero" onclick="scrollToSection('#scannerPanel')">Open Scanner</button>
+        <button class="btn-hero-outline" onclick="scrollToSection('#resultsPanel')">View Results</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scannerPanel">
+    <div class="section-label">01 — Food Scanner</div>
+    <div class="section-header">
+      <h2>Demo Scanner</h2>
+      <p>Use the demo scanner UI below to simulate a real food scan without sending data to any API.</p>
+    </div>
+
+    <div class="scanner-container">
+      <div class="scanner-input-area" id="scannerInputArea">
+        <div class="scanner-upload-zone" id="liveUploadZone">
+          <div class="upload-icon">📸</div>
+          <div class="upload-text">Upload a photo or use the camera</div>
+          <div class="upload-sub">Tap the button to choose an image or start your device camera.</div>
+          <input type="file" id="liveImageInput" accept="image/*" hidden />
+          <button class="btn-scan" type="button" onclick="triggerLiveUpload()">Choose Photo</button>
+          <button class="btn-outline" type="button" onclick="toggleCamera()">Use Camera</button>
+        </div>
+        <div class="scanner-divider"><span>or</span></div>
+        <div class="scanner-text-input">
+          <input type="text" id="liveFoodTextInput" placeholder="Type food name (e.g. 'berry smoothie')..." class="food-input" />
+          <button class="btn-analyze" type="button" onclick="runLiveScan()">
+            <span>Scan</span> <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scanner-visual" id="cameraContainer" style="display:none;">
+        <video id="liveVideo" autoplay muted playsinline style="width:100%; border-radius:20px; background:#000"></video>
+        <button class="btn-outline" type="button" onclick="capturePhoto()">Capture</button>
+      </div>
+
+      <div class="scanner-results" id="resultsPanel" style="display:none;">
+        <div class="result-header">
+          <div class="result-food-name" id="liveResultFoodName">Food Item Name</div>
+          <div class="result-serving" id="liveResultServing">Per serving</div>
+        </div>
+        <div class="macro-cards" id="liveMacroCards">
+          <div class="macro-card cal-card">
+            <div class="macro-icon">🔥</div>
+            <div class="macro-value" id="liveCalVal">—</div>
+            <div class="macro-label">Calories</div>
+          </div>
+          <div class="macro-card pro-card">
+            <div class="macro-icon">💪</div>
+            <div class="macro-value" id="liveProVal">—</div>
+            <div class="macro-label">Protein</div>
+          </div>
+          <div class="macro-card carb-card">
+            <div class="macro-icon">🌾</div>
+            <div class="macro-value" id="liveCarbVal">—</div>
+            <div class="macro-label">Carbs</div>
+          </div>
+          <div class="macro-card fat-card">
+            <div class="macro-icon">🫙</div>
+            <div class="macro-value" id="liveFatVal">—</div>
+            <div class="macro-label">Fat</div>
+          </div>
+        </div>
+        <div class="nutrients-detail" id="liveNutrientsDetail"></div>
+        <div class="result-actions">
+          <button class="btn-outline-sm" type="button" onclick="resetLiveScanner()">Clear</button>
+          <button class="btn-primary-sm" type="button" onclick="goHome()">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" style="padding-bottom: 60px;">
+    <div class="footer-logo">⬡ GritNGear</div>
+    <p class="footer-tagline">A demo scanner built to showcase the same style as the main site.</p>
+  </footer>
+
+  <div class="toast" id="scannerToast"></div>
+  <script src="scanner.js"></script>
+</body>
+</html>
